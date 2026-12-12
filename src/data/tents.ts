@@ -73,6 +73,10 @@ export const tents: Tent[] = POSITIONS.map(([x, y], i) => {
   };
 
   // ── Per-tent differences (partner listing; confirm with Ops) ──
+  if (n === 3) {
+    // Real guest photos of this suite — see src/data/media.ts for sourcing/status.
+    base.highlights = ["Private jacuzzi", "Canopy roof", "Four-poster bed", "Real photos"];
+  }
   if (n === 1) {
     base.beds = { value: "Queen four-poster bed, plus a sofa-bed", status: "partner" };
     base.jacuzzi = { value: "Private four-seater open-air jacuzzi", status: "partner" };

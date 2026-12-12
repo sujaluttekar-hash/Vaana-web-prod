@@ -3,7 +3,10 @@ const nextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "img.vistarooms.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "img.vistarooms.com" },
+      { protocol: "https", hostname: "a0.muscache.com" },
+    ],
   },
   async headers() {
     return [

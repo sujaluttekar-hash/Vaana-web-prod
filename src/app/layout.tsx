@@ -10,7 +10,16 @@ export const metadata: Metadata = {
   title: { default: "Vaana by the Fort — Luxury glamping suites near Tikona Fort & Pawna Lake", template: "%s · Vaana by the Fort" },
   description:
     "Twelve canopy-roof glamping suites with private open-air jacuzzis, below Tikona Fort and facing Pawna Lake, near Lonavala. A StayVista retreat.",
-  openGraph: { type: "website", siteName: property.name, locale: "en_IN" },
+  openGraph: {
+    type: "website",
+    siteName: property.name,
+    locale: "en_IN",
+    // Official StayVista cover photo for this listing (img.vistarooms.com) — used here
+    // only as the link-preview image. Not placed on the page itself: we haven't
+    // confirmed what scene it shows, since this workspace has no way to view a remote
+    // image directly. Swap for real photography once available.
+    images: ["https://img.vistarooms.com/gallery/vaana-ce374c.JPG"],
+  },
   robots: process.env.NEXT_PUBLIC_PREVIEW_BANNER === "off" ? undefined : { index: false, follow: false },
 };
 

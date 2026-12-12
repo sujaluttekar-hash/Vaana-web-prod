@@ -8,6 +8,7 @@ Read this first if you are picking up the project.
 
 | Version | Date | Author | What changed |
 |---|---|---|---|
+| **v0.2.1** | 12 Dec 2026 | Claude (for Nexus / StayVista) | Added the first real photos: Suite 03's hero + 4 gallery photos now hotlink to a real Airbnb listing for Vaana ("Glamping Suite 3 @ Vaana"), and the official StayVista cover photo is now the site's link-preview (OG) image. See §8 — this is a stopgap, not the production asset pipeline. |
 | **v0.2** | 12 Dec 2026 | Claude (for Nexus / StayVista) | Real aerial photo replaces the illustrated plan (watermark strip trimmed). All 12 hotspots placed on the actual canopy roofs. Suites renamed **"Glamping Suite @ Vaana 1–12"** (labels "Suite 01–12"); tree names removed. Aerial frame now follows the photo's shape; landscape screens show the full width so edge suites are never cropped. Wayfinding moved over the open field. |
 | **v0.1** | 12 Dec 2026 | Claude (for Nexus / StayVista) | First full build: cinematic intro, aerial explorer with 12 hotspots, hover cards, click-to-dive, 12 suite pages, booking journey with StayVista hand-off, editorial sections, gallery + lightbox, policies page, CI. All media is placeholder. |
 
@@ -104,3 +105,22 @@ The site **never** claims a booking is confirmed.
 - The aerial view is a still photo at low resolution; the descent video is still to come.
 - There is no CMS: content changes are made by editing the files in `src/data`.
 - No analytics yet. Recommended funnel events: `hotspot_hover` → `suite_view` → `booking_step` → `handoff_click`.
+
+## 8. Why the real gallery still isn't fully on the site (read before trying again)
+
+You asked to pull every photo and video from the official listing. Here's exactly what happened and why it's partial:
+
+- **The official listing page loads its gallery with JavaScript**, after the page opens. Fetching the page's raw HTML (the only way to read a page from this workspace without a browser) shows none of it — the gallery, suite photos and any video are not there until a browser runs the page's code.
+- **This workspace has no browser connected**, so I couldn't load the page the way a visitor's browser would and capture what appears.
+- **This workspace cannot download files.** Its only way to reach the internet for research is read-only (search and fetch page text) — not a general-purpose download. So even a direct image link can't be saved as a file here; it can only be used as a *hotlink* (the visitor's own browser fetches it straight from wherever it's hosted, same as any website linking to an external image).
+- **What I could get this way:** a search turned up 5 real photos of one Vaana suite, hosted on Airbnb's own servers via a listing titled "Glamping Suite 3 @ Vaana" — these are now hotlinked on Suite 03. I can't confirm these are *actually* suite 3 and not a different one; "3" comes from the listing's own title, nothing more. There was no drone/aerial video findable this way at all.
+
+**To get everything — all 12 suites, every section, and video — one of these is needed:**
+
+| Option | What it gets you | What it needs |
+|---|---|---|
+| **Connect a browser to this chat** (Claude in Chrome or the Claude desktop app) | I can open the real listing, scroll its gallery, and pull every photo and video it actually shows | You turning that on from the card the app shows when asked |
+| **You download the gallery yourself** | Complete, certain to be the right photos in the right order | A few minutes in your own browser on the listing page, then share the files or a Drive folder link here |
+| **Keep using hotlinked photos found by search** | Fast, but partial and unverified — as with Suite 03 above | Nothing, but don't rely on it for a full gallery |
+
+Once real files are in hand (from either of the first two), they still need to go through the normal path: optimise, drop into `public/media/...`, and set the `src` in `src/data/media.ts` — or, once the admin upload panel exists, upload them straight there.

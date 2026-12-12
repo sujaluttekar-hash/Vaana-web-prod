@@ -27,6 +27,25 @@ export interface VideoItem {
 
 const pending = (alt: string, brief: string): MediaItem => ({ src: null, alt, brief });
 
+/**
+ * REAL PHOTOS — found 12 Dec 2026 via Airbnb's own listing for "Glamping Suite 3 @
+ * Vaana" (room 1385984217456415574), which StayVista also lists. Hotlinked directly
+ * from Airbnb's media CDN (a0.muscache.com) because this workspace has no browser and
+ * cannot download files; nothing is copied onto our own storage yet.
+ * ⚠️ Unofficial source, confirm with Ops which suite this actually is before launch —
+ * numbering on a listing aggregator is not reliable. See HANDOFF.md.
+ */
+const AIRBNB_SUITE_3 = [
+  "https://a0.muscache.com/im/pictures/miso/Hosting-1385984217456415574/original/26e8374f-f858-4111-a8ec-3aa1a4967300.jpeg",
+  "https://a0.muscache.com/im/pictures/miso/Hosting-1385984217456415574/original/d7b8669b-5747-4d18-ae0a-7de65658816b.jpeg",
+  "https://a0.muscache.com/im/pictures/miso/Hosting-1385984217456415574/original/b49de1f7-6c87-466f-ba3c-24255da9c4a8.jpeg",
+  "https://a0.muscache.com/im/pictures/miso/Hosting-1385984217456415574/original/20d73b47-69ba-456b-abb3-a3a39362b66d.jpeg",
+  "https://a0.muscache.com/im/pictures/miso/Hosting-1385984217456415574/original/3aa69583-3d33-43ea-8a70-cb0af8176003.jpeg",
+];
+const real = (src: string, alt: string): MediaItem => ({
+  src, alt, brief: "Real photo (Airbnb listing, unconfirmed suite number) — verify before public launch",
+});
+
 export const media = {
   aerial: {
     /** Straight-down drone still. Hotspot % coordinates are measured on THIS image. */
@@ -79,9 +98,16 @@ export const media = {
 
 /** Per-suite media. Fill `/public/media/suites/tent-NN/` and list files here. */
 export function suiteMedia(id: TentId, label: string) {
+  // tent-03 is our best guess for which suite the AIRBNB_SUITE_3 photos belong to
+  // (see the warning above) — swap this out once Ops confirms the real mapping.
+  const real3 = id === "tent-03";
   return {
-    hero: pending(`${label} — the suite`, `${label}: wide hero of the suite exterior / deck`),
-    gallery: [
+    hero: real3
+      ? real(AIRBNB_SUITE_3[0], `${label} — real guest photo`)
+      : pending(`${label} — the suite`, `${label}: wide hero of the suite exterior / deck`),
+    gallery: real3
+      ? AIRBNB_SUITE_3.slice(1).map((src, i) => real(src, `${label} — real guest photo ${i + 2}`))
+      : [
       pending(`${label} — four-poster bed`, `${label}: bed under the canopy`),
       pending(`${label} — private jacuzzi`, `${label}: jacuzzi on the deck`),
       pending(`${label} — bathroom`, `${label}: bathroom with the natural rocks`),
