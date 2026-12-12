@@ -144,7 +144,7 @@ export default function AerialExplorer() {
     <section ref={root} aria-label="Explore Vaana from above" className="relative h-[100svh] w-full overflow-hidden bg-forest-deep">
       {/* Scroll container: phones pan across the 16:9 frame; desktop crops to cover */}
       <div ref={scroller} className="no-scrollbar absolute inset-0 overflow-hidden max-md:overflow-x-auto">
-        <div className="aerial-frame absolute top-1/2 -translate-y-1/2 max-md:left-0 md:left-1/2 md:-translate-x-1/2">
+        <div className="aerial-frame absolute top-1/2 -translate-y-1/2 max-md:left-0 md:left-1/2 md:-translate-x-1/2" style={{ ["--ar" as string]: media.aerial.aspect }}>
           <div ref={stage} className="absolute inset-0 will-change-transform" onClick={(e) => { if (e.target === e.currentTarget) setActive(null); }}>
             {video.src ? (
               <video className="absolute inset-0 h-full w-full object-cover" autoPlay muted playsInline poster={video.poster ?? undefined}>
@@ -152,7 +152,12 @@ export default function AerialExplorer() {
                 <source src={video.src} type="video/mp4" />
               </video>
             ) : plan.src ? (
-              <MediaFrame item={plan} priority showBrief={false} />
+              <>
+                <MediaFrame item={plan} priority showBrief={false} />
+                {/* Cinematic grade: deepen shadows, soften the edges */}
+                <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(20,28,22,0)_45%,rgba(20,28,22,0.55)_100%)]" />
+                <div aria-hidden className="pointer-events-none absolute inset-0 bg-forest-deep/15 mix-blend-multiply" />
+              </>
             ) : (
               <AerialPlan />
             )}
@@ -197,10 +202,10 @@ export default function AerialExplorer() {
       {/* Editorial hover card */}
       {active && ready && !diving && <TentCard tent={active} onExplore={() => dive(active)} onClose={() => setActive(null)} />}
 
-      {/* Top-left: wayfinding */}
-      <div className="explore-ui pointer-events-none absolute left-6 top-24 z-10 md:left-12 md:top-28">
-        <p className="eyebrow text-ivory/70">Explore from above</p>
-        <p className="mt-3 max-w-[22ch] font-serif text-2xl font-light leading-tight text-ivory [text-shadow:0_2px_24px_rgba(0,0,0,.7)] md:text-3xl">
+      {/* Wayfinding — sits over the open field, clear of the suites */}
+      <div className={`explore-ui pointer-events-none absolute bottom-24 left-6 z-10 transition-opacity duration-500 md:bottom-32 md:left-auto md:right-12 md:text-right ${active ? "md:opacity-0" : ""}`}>
+        <p className="eyebrow text-ivory/80 [text-shadow:0_1px_12px_rgba(0,0,0,.8)]">Explore from above</p>
+        <p className="mt-3 max-w-[22ch] md:ml-auto font-serif text-2xl font-light leading-tight text-ivory [text-shadow:0_2px_24px_rgba(0,0,0,.7)] md:text-3xl">
           Twelve suites under the canopy. Choose yours.
         </p>
       </div>
@@ -276,9 +281,9 @@ function TentCard({ tent, onExplore, onClose }: { tent: Tent; onExplore: () => v
         <span className="eyebrow absolute left-4 top-4 bg-ivory/90 px-2 py-1 text-[10px] text-forest">{tent.label}</span>
       </div>
       <div className="p-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="display text-4xl">{tent.name}</h2>
-          <p className="eyebrow whitespace-nowrap text-stone">Up to {tent.maxGuests.value} guests</p>
+        <div className="flex flex-col gap-2">
+          <h2 className="display text-[2rem] leading-[1]">{tent.name}</h2>
+          <p className="eyebrow text-stone">Up to {tent.maxGuests.value} guests</p>
         </div>
         {tent.signature && <p className="mt-3 font-serif text-lg italic leading-snug text-forest-moss">{tent.signature}</p>}
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-forest/70">

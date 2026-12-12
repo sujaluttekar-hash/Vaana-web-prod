@@ -30,7 +30,13 @@ const pending = (alt: string, brief: string): MediaItem => ({ src: null, alt, br
 export const media = {
   aerial: {
     /** Straight-down drone still. Hotspot % coordinates are measured on THIS image. */
-    plan: pending("Vaana from directly above", "Top-down drone still, whole property in frame"),
+    plan: {
+      src: "/media/aerial/vaana-aerial-plan.jpg",
+      alt: "Vaana by the Fort seen from directly above: twelve canopy-roof suites around the lawns and pool",
+      brief: "Supplied 540×360 (top strip trimmed to remove watermark) — replace with the full-resolution original (3000px+) when available",
+    } as MediaItem,
+    /** Width ÷ height of the plan (and of the descent video's final frame). */
+    aspect: 540 / 318,
     /** Slow descending / orbit clip that ENDS on the same framing as `plan`. */
     descent: {
       src: null, srcMobile: null, poster: null,

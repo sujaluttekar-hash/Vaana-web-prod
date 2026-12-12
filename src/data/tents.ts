@@ -7,8 +7,11 @@
  * still, hover each tent, note its % position, and update the numbers here.
  * `hotspot.r` is the footprint radius in % of frame width.
  *
- * ⚠️ v0.1: positions are an ILLUSTRATIVE layout. They are NOT the real
- * site plan yet — replace once the top-down drone still is supplied.
+ * v0.2: positions are measured on the real top-down aerial photo
+ * (/public/media/aerial/vaana-aerial-plan.jpg) — each hotspot sits on a
+ * white canopy roof. ⚠️ Which roof is Suite 1, 2, 3… is still to be
+ * confirmed by Ops; numbering currently runs left → right across the top
+ * row, then the left-side suite, then the two suites by the pool.
  * ───────────────────────────────────────────────────────────────────────
  */
 import type { FactStatus } from "./property";
@@ -20,8 +23,8 @@ export type TentId =
 export interface Tent {
   id: TentId;
   number: number;
-  label: string; // "Tent 04"
-  name: string; // editorial name
+  label: string; // "Suite 04"
+  name: string; // official name: "Glamping Suite @ Vaana 4"
   hotspot: { x: number; y: number; r: number; positionStatus: FactStatus };
   maxGuests: { value: number; status: FactStatus; note: string };
   beds: { value: string; status: FactStatus };
@@ -42,29 +45,24 @@ export const suiteCommon = {
   status: "verified" as FactStatus,
 };
 
-const NAMES = [
-  "Banyan", "Karvi", "Jamun", "Kokum", "Sal", "Teak",
-  "Amla", "Neem", "Mahua", "Palash", "Arjun", "Kadamb",
-];
-
-/** Illustrative positions only — see header. Two loose arcs around the lawn. */
+/** Measured on the real aerial photo: [x%, y%] of the frame. */
 const POSITIONS: Array<[number, number]> = [
-  [18, 30], [27, 22], [37, 17], [48, 15], [59, 17], [69, 22],
-  [78, 31], [74, 62], [64, 70], [52, 73], [40, 71], [29, 64],
+  [5.9, 20.8], [14.9, 21.1], [24.6, 30.2], [39.4, 26.7], [48.7, 17.3], [58.3, 25.8],
+  [72.0, 33.3], [82.2, 29.2], [93.7, 25.8], [8.0, 40.9], [16.5, 70.8], [29.6, 69.5],
 ];
 
 const DERIVED_CAPACITY =
   "Derived from the official total (36 guests across 12 suites). Confirm per-suite occupancy with Ops.";
 
 export const tents: Tent[] = POSITIONS.map(([x, y], i) => {
-  const n = i + 1;
+  const n = i + 1; // eslint-disable-line
   const id = `tent-${String(n).padStart(2, "0")}` as TentId;
   const base: Tent = {
     id,
     number: n,
-    label: `Tent ${String(n).padStart(2, "0")}`,
-    name: NAMES[i],
-    hotspot: { x, y, r: 3.2, positionStatus: "pending" },
+    label: `Suite ${String(n).padStart(2, "0")}`,
+    name: `Glamping Suite @ Vaana ${n}`,
+    hotspot: { x, y, r: 3.6, positionStatus: "partner" },
     maxGuests: { value: 3, status: "pending", note: DERIVED_CAPACITY },
     beds: { value: "Four-poster bed, plus an extra sleeping arrangement", status: "partner" },
     jacuzzi: { value: "Private open-air jacuzzi on the deck", status: "verified" },

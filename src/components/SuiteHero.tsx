@@ -28,7 +28,7 @@ export default function SuiteHero({ tent, hero }: { tent: Tent; hero: MediaItem 
       <div className="container-lux relative flex h-full flex-col justify-end pb-16 md:pb-24">
         <Link href={`/?from=${tent.id}`} className="hero-meta eyebrow link-line mb-auto mt-28 self-start text-ivory/80">↑ Back to the property</Link>
         <p className="hero-meta eyebrow text-ember">{tent.label} · Vaana by the Fort</p>
-        <h1 className="display mt-4 overflow-hidden text-[24vw] md:text-[13vw]"><span className="hero-line inline-block">{tent.name}</span></h1>
+        <h1 className="display mt-4 max-w-[14ch] overflow-hidden pb-2 text-[15vw] md:text-[7.5vw]"><span className="hero-line inline-block">{tent.name}</span></h1>
         <div className="hero-meta mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-ivory/75">
           <span>Up to {tent.maxGuests.value} guests</span>
           {tent.highlights.slice(0, 3).map((h) => <span key={h}>{h}</span>)}

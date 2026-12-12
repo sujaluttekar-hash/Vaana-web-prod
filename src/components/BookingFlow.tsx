@@ -122,7 +122,7 @@ export default function BookingFlow() {
                           className={`flex h-full w-full items-start justify-between gap-4 p-6 text-left transition-colors duration-500 ${on ? "bg-forest text-ivory" : "bg-ivory hover:bg-ivory-warm"}`}>
                           <span>
                             <span className={`eyebrow ${on ? "text-ember" : "text-stone"}`}>{t.label}</span>
-                            <span className="display mt-2 block text-3xl">{t.name}</span>
+                            <span className="display mt-2 block text-2xl leading-tight">{t.name}</span>
                             <span className={`mt-2 block text-sm ${on ? "text-ivory/70" : "text-forest/60"}`}>{t.signature ?? t.highlights.slice(0, 2).join(" · ")}</span>
                           </span>
                           <span aria-hidden className={`mt-1 h-4 w-4 shrink-0 rounded-full border ${on ? "border-ember bg-ember" : "border-forest/40"}`} />
@@ -172,7 +172,7 @@ export default function BookingFlow() {
                 <Row k="Depart" v={fmt(q.checkOut)} />
                 <Row k="Nights" v={n ? String(n) : "—"} />
                 <Row k="Guests" v={String(q.guests)} />
-                <Row k="Suites" v={q.suites.length ? q.suites.map((s) => tents.find((t) => t.id === s)!.name).join(", ") : "—"} />
+                <Row k="Suites" v={q.suites.length ? q.suites.map((s) => tents.find((t) => t.id === s)!.label).join(", ") : "—"} />
               </dl>
               <div className="mt-8 border-t border-ivory/15 pt-6">
                 {bookingMode === "demo" ? (

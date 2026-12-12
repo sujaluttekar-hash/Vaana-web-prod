@@ -62,8 +62,8 @@ export function SuitesIndex() {
             <li key={t.id} className="group border-b border-forest/15">
               <Link href={`/suites/${t.id}`} className="grid grid-cols-12 items-center gap-4 py-6 transition-colors duration-500 hover:bg-forest hover:text-ivory md:py-8">
                 <span className="eyebrow col-span-2 pl-2 text-stone group-hover:text-ember md:col-span-1 md:pl-4">{String(t.number).padStart(2, "0")}</span>
-                <span className="display col-span-6 text-4xl md:col-span-4 md:text-5xl">{t.name}</span>
-                <span className="col-span-4 hidden text-sm text-forest/60 group-hover:text-ivory/70 md:block">{t.signature ?? t.highlights.slice(0, 3).join(" · ")}</span>
+                <span className="display col-span-6 text-2xl md:col-span-5 md:text-4xl">{t.name}</span>
+                <span className="col-span-3 hidden text-sm text-forest/60 group-hover:text-ivory/70 md:block">{t.signature ?? t.highlights.slice(0, 3).join(" · ")}</span>
                 <span className="eyebrow col-span-4 text-right text-stone group-hover:text-ivory/70 md:col-span-2">Up to {t.maxGuests.value}</span>
                 <span className="hidden pr-4 text-right md:col-span-1 md:block" aria-hidden>→</span>
               </Link>

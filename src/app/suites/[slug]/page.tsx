@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = getTent((await params).slug);
   if (!t) return {};
   return {
-    title: `${t.label} · ${t.name}`,
+    title: t.name,
     description: `${t.label} at Vaana by the Fort — a canopy-roof glamping suite with a private open-air jacuzzi, below Tikona Fort.`,
   };
 }
@@ -69,7 +69,7 @@ export default async function SuitePage({ params }: { params: Promise<{ slug: st
 
       <section className="grain relative bg-forest-deep py-24 text-ivory md:py-32">
         <div className="container-lux">
-          <h2 className="display text-5xl md:text-7xl">Inside {t.name}</h2>
+          <h2 className="display text-5xl md:text-6xl">Inside {t.label}</h2>
           <Gallery items={m.gallery.map((g, i) => ({ cat: t.label, item: g, key: `${t.id}-${i}` }))} showFilters={false} />
         </div>
       </section>
@@ -90,7 +90,7 @@ export default async function SuitePage({ params }: { params: Promise<{ slug: st
                     </div>
                   </div>
                   <p className="eyebrow mt-5 text-stone">{o.label}</p>
-                  <p className="display mt-2 text-4xl">{o.name}</p>
+                  <p className="display mt-2 text-3xl leading-tight">{o.name}</p>
                 </Link>
               </li>
             ))}

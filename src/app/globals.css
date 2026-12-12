@@ -55,6 +55,13 @@ body {
 
 /* 16:9 aerial frame that always covers the viewport */
 .aerial-frame {
-  width: max(100vw, calc(100svh * 16 / 9));
-  height: calc(max(100vw, calc(100svh * 16 / 9)) * 9 / 16);
+  /* --ar = width / height of the aerial plan, set from the media manifest */
+  --ar: 1.7778;
+  width: max(100vw, calc(100svh * var(--ar)));
+  height: calc(max(100vw, calc(100svh * var(--ar))) / var(--ar));
+}
+
+/* On landscape screens show the full width of the plan so edge suites are never cropped */
+@media (min-width: 768px) and (min-aspect-ratio: 3/2) {
+  .aerial-frame { width: 100vw; height: calc(100vw / var(--ar)); }
 }

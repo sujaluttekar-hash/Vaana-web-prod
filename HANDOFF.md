@@ -8,6 +8,7 @@ Read this first if you are picking up the project.
 
 | Version | Date | Author | What changed |
 |---|---|---|---|
+| **v0.2** | 12 Dec 2026 | Claude (for Nexus / StayVista) | Real aerial photo replaces the illustrated plan (watermark strip trimmed). All 12 hotspots placed on the actual canopy roofs. Suites renamed **"Glamping Suite @ Vaana 1–12"** (labels "Suite 01–12"); tree names removed. Aerial frame now follows the photo's shape; landscape screens show the full width so edge suites are never cropped. Wayfinding moved over the open field. |
 | **v0.1** | 12 Dec 2026 | Claude (for Nexus / StayVista) | First full build: cinematic intro, aerial explorer with 12 hotspots, hover cards, click-to-dive, 12 suite pages, booking journey with StayVista hand-off, editorial sections, gallery + lightbox, policies page, CI. All media is placeholder. |
 
 ---
@@ -17,7 +18,7 @@ Read this first if you are picking up the project.
 | Area | Status | Notes |
 |---|---|---|
 | Cinematic intro (VAANA → tagline → descent) | 🟢 Built | Plays once per session; "Skip intro" provided; skipped for reduced-motion users |
-| Aerial explorer + 12 hotspots | 🟡 Built, positions illustrative | **Real positions need the top-down drone still** |
+| Aerial explorer + 12 hotspots | 🟢 Real aerial photo; hotspots on actual roofs | 🟡 Photo is low-res (540 px) — supply the full-resolution original. 🟡 Confirm which roof is Suite 1…12 (see §3) |
 | Hover: spotlight, glow, lift, editorial card | 🟢 Built | Touch: first tap previews, second tap enters |
 | Click-to-dive + "Back to property" pull-out | 🟢 Built | Will look far better once the real footage is in |
 | 12 suite pages `/suites/tent-01 … tent-12` | 🟢 Built | Statically generated |
@@ -48,9 +49,10 @@ The single source of truth is `src/data/property.ts`. Every fact carries a `stat
 - Infinity pool, amphitheatre, hammocks, tree swings, nest in the trees, trek to Tikona, movie nights, spa, lake boating
 
 **🟡 Partner listing only — confirm with Ops:**
-- Tent 1: 4-seater jacuzzi, outdoor swing, sofa-bed
-- Tent 5: private hammock
-- Tents 11 and 12: no balcony
+- Suite 1: 4-seater jacuzzi, outdoor swing, sofa-bed
+- Suite 5: private hammock
+- Suites 11 and 12: no balcony
+- (These partner-site details are tied to suite *numbers*, so they only become correct once the map numbering is confirmed)
 - Pool size (37 × 17 ft, 4.5 ft deep, 8 AM–8 PM), 15,000 sq ft lawn, The Perch closes at 6 PM
 - Meals included (veg and non-veg)
 
@@ -62,7 +64,8 @@ The single source of truth is `src/data/property.ts`. Every fact carries a `stat
 
 ## 3. Creative decisions to approve
 
-- **Suite names** (Banyan, Karvi, Jamun, …) are *proposed* names of native trees, used alongside "Tent 01" labels. Rename or remove them in `src/data/tents.ts`.
+- **Suite names:** "Glamping Suite @ Vaana 1" … "12", as confirmed by Nexus. Short labels are "Suite 01" … "Suite 12"; URLs stay `/suites/tent-01` … `tent-12`.
+- **Suite numbering on the map — please confirm with Ops.** The current order is a placeholder: left to right across the top row (1–9), then the single suite on the left below the row (10), then the two suites beside the pool, left to right (11, 12). To fix it, reorder the `POSITIONS` list in `src/data/tents.ts`; the first entry is Suite 1.
 - Tagline "A forest hideaway, reimagined." is used as supplied in the brief.
 - Palette: forest green, ivory, beige, stone and wood, with a muted gold accent. Type: Cormorant Garamond for headlines, Inter for body text.
 
@@ -98,6 +101,6 @@ The site **never** claims a booking is confirmed.
 
 ## 7. Known limitations (v0.1)
 
-- The aerial view is an illustrated plan, not footage.
+- The aerial view is a still photo at low resolution; the descent video is still to come.
 - There is no CMS: content changes are made by editing the files in `src/data`.
 - No analytics yet. Recommended funnel events: `hotspot_hover` → `suite_view` → `booking_step` → `handoff_click`.
